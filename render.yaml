@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: rolexpanel-hub
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: rolexpanel-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "3000"
+      - key: DB_PATH
+        value: /app/data/rolexpanel.db
+      - key: UPLOADS_DIR
+        value: /app/data/uploads
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_TTL_HOURS
+        value: "24"
+      - key: DEFAULT_ADMIN_USER
+        value: admin
+      - key: DEFAULT_ADMIN_PASS
+        sync: false
+      - key: THE_ODDS_API_KEY
+        sync: false
+      - key: CRICKET_API_KEY
+        sync: false
+      - key: CRICKET_PROVIDER
+        value: cricketdata
+      - key: CASINO_HMAC_SECRET
+        generateValue: true
+      - key: CASINO_AGGREGATOR_URL
+        sync: false

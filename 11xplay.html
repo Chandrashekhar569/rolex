@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElevenX — Next-Gen Sports Exchange &amp; Casino</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c4a6e'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23facc15' font-family='Arial,sans-serif' font-weight='900' font-size='14'%3E11X%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/11xplay.css" />
+</head>
+<body data-panel="11xplay">
+  <!-- Clean White Top Header -->
+  <header class="x-top">
+    <a href="/11xplay" class="x-brand">
+      <span class="x-num">11X</span><span class="x-txt">PLAY</span>
+    </a>
+
+    <div class="x-top-right">
+      <a href="/" class="x-nav-mini" data-admin-only hidden>Admin</a>
+      <a href="/gold365" class="x-nav-mini">Aurum365</a>
+      <a href="/exchange" class="x-nav-mini">Laser</a>
+
+      <div data-auth-out class="x-auth-grp">
+        <button type="button" class="x-pill-btn x-green" data-action="login">→ LOGIN</button>
+        <button type="button" class="x-pill-btn x-red" data-action="signup">→ SIGNUP</button>
+      </div>
+      <div data-auth-in hidden class="x-auth-grp">
+        <button type="button" class="x-pill-btn x-green" data-action="deposit">DEPOSIT</button>
+        <button type="button" class="x-pill-btn x-red" data-action="withdraw">WITHDRAW</button>
+        <span class="x-bal mono">Bal <b data-bal>₹ 0</b></span>
+        <span class="x-bal x-exp mono">Exp <b data-exp>₹ 0</b></span>
+        <span class="x-uname mono" data-uname>USER</span>
+        <button type="button" class="x-pill-btn x-navy" data-action="logout">LOGOUT</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="x-shell">
+    <!-- Left Compact Sidebar -->
+    <aside class="x-side">
+      <button class="active" data-action="filter" data-filter="all" type="button">🏠 HOME</button>
+      <button data-action="filter" data-filter="inplay" type="button">⚡ IN-PLAY</button>
+      <button data-action="filter" data-filter="cricket" type="button">🏏 CRICKET</button>
+      <button data-action="filter" data-filter="football" type="button">⚽ FOOTBALL</button>
+      <button data-action="filter" data-filter="tennis" type="button">🎾 TENNIS</button>
+      <a href="/exchange">🎰 CASINO</a>
+      <a href="/" data-admin-only hidden>🛡️ ADMIN</a>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="x-main">
+      <!-- Slim News Strip -->
+      <div class="x-news">WELCOME TO ELEVENX · REAL-TIME ODDS &amp; CRICKET SCORECARDS · INSTANT QR DEPOSIT &amp; WHATSAPP SUPPORT</div>
+
+      <!-- Horizontal Sport-Icon Tab Strip -->
+      <div class="x-sport-tabs">
+        <button class="active" data-action="filter" data-filter="inplay" type="button"><span>📺</span>INPLAY</button>
+        <button data-action="filter" data-filter="all" type="button"><span>⭐</span>FEATURED</button>
+        <button data-action="filter" data-filter="cricket" type="button"><span>🏏</span>CRICKET</button>
+        <button data-action="filter" data-filter="football" type="button"><span>⚽</span>FOOTBALL</button>
+        <button data-action="filter" data-filter="tennis" type="button"><span>🎾</span>TENNIS</button>
+        <a href="/exchange"><span>🎰</span>CASINO</a>
+        <button data-action="filter" data-filter="all" type="button"><span>🏆</span>SPORTS BOOK</button>
+        <button data-action="filter" data-filter="football" type="button"><span>🐎</span>HORSE RACING</button>
+        <button data-action="filter" data-filter="tennis" type="button"><span>🐕</span>GREYHOUND</button>
+      </div>
+
+      <!-- Dual Crimson / Amber-Gold Action Banners -->
+      <div class="x-dual-banners">
+        <a href="/exchange" class="x-banner x-b-crimson">OUR CASINO</a>
+        <button type="button" class="x-banner x-b-amber" data-action="filter" data-filter="inplay">SPORTS BOOK</button>
+      </div>
+
+      <!-- Next Horse Racing Strip -->
+      <div class="x-race-strip">
+        <div class="x-race-hdr">🐎 NEXT HORSE RACING</div>
+        <div class="x-race-row mono">
+          <div class="x-race-pill"><b>🇬🇧 11:00 PM</b><span>5f Nursery</span></div>
+          <div class="x-race-pill"><b>🇺🇸 11:02 PM</b><span>R2 7f Claim</span></div>
+          <div class="x-race-pill"><b>🇫🇷 11:07 PM</b><span>7f Stakes</span></div>
+          <div class="x-race-pill"><b>🇺🇸 11:29 PM</b><span>R3 1m Claim</span></div>
+          <div class="x-race-pill"><b>🇬🇧 11:30 PM</b><span>5f Nov Stks</span></div>
+        </div>
+      </div>
+
+      <!-- Next Greyhound Racing Strip -->
+      <div class="x-race-strip">
+        <div class="x-race-hdr">🐕 NEXT GREYHOUND RACING</div>
+        <div class="x-race-row mono">
+          <div class="x-race-pill"><b>🇬🇧 10:48 PM</b><span>A9 450m</span></div>
+          <div class="x-race-pill"><b>🇬🇧 10:54 PM</b><span>A2 491m</span></div>
+          <div class="x-race-pill"><b>🇬🇧 10:59 PM</b><span>B5 450m</span></div>
+          <div class="x-race-pill"><b>🇬🇧 11:01 PM</b><span>A5 480m</span></div>
+          <div class="x-race-pill"><b>🇬🇧 11:07 PM</b><span>A9 450m</span></div>
+          <div class="x-race-pill"><b>🇬🇧 11:13 PM</b><span>A1 491m</span></div>
+        </div>
+      </div>
+
+      <!-- Blue-Header Exchange Markets Table -->
+      <div class="x-market-card">
+        <div class="x-market-hdr">
+          <div class="xm-title">🏏 LIVE EXCHANGE MARKETS</div>
+          <div class="xm-chips">
+            <span class="xm-chip">+ LIVE</span>
+            <span class="xm-chip">+ VIRTUAL</span>
+            <span class="xm-chip">+ PREMIUM</span>
+          </div>
+        </div>
+        <div class="x-table-wrap">
+          <table class="x-table">
+            <thead>
+              <tr>
+                <th class="col-game">Event</th>
+                <th class="col-tags">Markets</th>
+                <th colspan="2">1</th>
+                <th colspan="2">X</th>
+                <th colspan="2">2</th>
+              </tr>
+            </thead>
+            <tbody id="marketsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Per-Admin WhatsApp Support Button -->
+  <button type="button" class="wa-fab" data-action="whatsapp" aria-label="WhatsApp Support">
+    <strong>24×7</strong>
+    <small>SUPPORT</small>
+  </button>
+
+  <script src="/panel-core.js"></script>
+</body>
+</html>

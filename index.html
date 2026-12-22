@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RolexPanel — Sign In &amp; Exchange Panel</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23215a7a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%234ec3e0' font-family='Arial,sans-serif' font-weight='800' font-size='18'%3ER%3C/text%3E%3C/svg%3E" />
+  <meta name="description" content="RolexPanel unified operator & exchange management panel with integrated Laser247, Gold365, and 11xplay." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================
+       LOGIN SCREEN (Faithful to Rolexpanel.win + Modern UI Polish)
+       ========================================================= -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-bg-pattern" aria-hidden="true"></div>
+    <div class="login-container">
+      <!-- Signature Rolex Panel Wordmark (matching live Rolexpanel.win) -->
+      <div class="rolex-wordmark" aria-label="ROLEX PANEL">
+        <span class="rolex-main">ROLEX</span>
+        <span class="rolex-overlay">PANEL</span>
+      </div>
+
+      <div class="login-card">
+        <div class="login-card-accent"></div>
+        <div class="login-header">
+          <p class="login-subtitle">Sign in to start your session</p>
+        </div>
+
+        <form id="loginForm" class="login-form" autocomplete="on">
+          <div class="input-group">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input
+              type="text"
+              id="loginUsername"
+              name="username"
+              placeholder="Username"
+              required
+              autofocus
+            />
+          </div>
+
+          <div class="input-group">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input
+              type="password"
+              id="loginPassword"
+              name="password"
+              placeholder="Password"
+              required
+            />
+            <button type="button" class="toggle-pw" id="togglePwBtn" aria-label="Show password">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <div class="login-meta-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Remember me</span>
+            </label>
+            <span class="login-status-text"><span class="status-dot-sm"></span>System Online</span>
+          </div>
+
+          <div class="login-error" id="loginError" hidden></div>
+
+          <div class="login-btn-row single">
+            <button type="submit" class="btn btn-primary btn-login btn-block">Sign In</button>
+          </div>
+        </form>
+      </div>
+
+      <p class="login-footnote">
+        Protected by server-side scrypt authentication, HttpOnly sessions, and SQLite audit logging.
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUTHENTICATED DASHBOARD APP
+       ========================================================= -->
+  <div class="app-shell" id="appShell" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="rolex-wordmark rolex-wordmark-sm">
+          <span class="rolex-main">ROLEX</span>
+          <span class="rolex-overlay">PANEL</span>
+        </div>
+        <button class="sidebar-close" id="sidebarCloseBtn" type="button" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main Menu</div>
+        <nav class="side-nav" id="sideNav">
+          <button class="side-link active" data-view="dashboard" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="side-link" data-view="panels" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>Integrated Panels</span>
+            <span class="side-badge">3</span>
+          </button>
+
+          <button class="side-link" data-view="users" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Client / Users</span>
+            <span class="side-badge" id="usersCountBadge">6</span>
+          </button>
+
+          <button class="side-link" data-view="bets" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Live Bet Monitor</span>
+            <span class="side-badge" id="openBetsBadge">2</span>
+          </button>
+
+          <button class="side-link" data-view="requests" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            <span>Deposit / Withdraw</span>
+            <span class="side-badge badge-warn" id="pendingReqBadge">3</span>
+          </button>
+
+          <button class="side-link" data-view="statement" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Account Statement</span>
+          </button>
+
+          <button class="side-link" data-view="reports" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>P&amp;L Reports</span>
+          </button>
+
+          <button class="side-link" data-view="audit" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Audit Logs</span>
+          </button>
+
+          <button class="side-link" data-view="settings" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.39 1.26 1 1.51.16.07.33.1.51.1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Quick Launch Panels</div>
+        <div class="quick-panel-links">
+          <button class="quick-panel-btn qp-ours" data-launch-panel="apexexch" type="button">
+            <span class="qp-dot dot-emerald"></span>
+            <span>Laser</span>
+            <span class="mono muted-xs">/exchange</span>
+          </button>
+          <button class="quick-panel-btn" data-launch-panel="gold365" type="button">
+            <span class="qp-dot dot-amber"></span>
+            <span>Gold365</span>
+            <span class="mono muted-xs">/gold365</span>
+          </button>
+          <button class="quick-panel-btn" data-launch-panel="11xplay" type="button">
+            <span class="qp-dot dot-rose"></span>
+            <span>11xplay</span>
+            <span class="mono muted-xs">/11xplay</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="operator-chip">
+          <div class="operator-avatar" id="operatorAvatar">AD</div>
+          <div class="operator-info">
+            <div class="operator-name" id="operatorName">Admin</div>
+            <div class="operator-role" id="operatorRole">Super Admin</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="sidebarToggleBtn" type="button" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            <p class="page-subtitle" id="pageSubtitle">RolexPanel Unified Exchange Hub</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-metric">
+            <span class="tm-label">Available Balance</span>
+            <span class="tm-value mono" id="topBalance">₹ 12,50,000.00</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="openMintBtn" type="button" hidden>+ Add Coins</button>
+          <div class="topbar-metric">
+            <span class="tm-label">Exposure</span>
+            <span class="tm-value mono text-danger" id="topExposure">₹ 18,500.00</span>
+          </div>
+          <button class="icon-btn" id="themeToggleBtn" type="button" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Announcement Ticker -->
+      <div class="ticker-bar" id="tickerBar">
+        <span class="ticker-pill">LIVE</span>
+        <div class="ticker-track">
+          <span>All 3 built-in panels online: <strong>Laser</strong> (/exchange) · <strong>Aurum365</strong> (/gold365) · <strong>ElevenX</strong> (/11xplay) &nbsp;|&nbsp; Centrally controlled by RolexPanel.</span>
+        </div>
+        <button class="ticker-close" id="tickerCloseBtn" type="button" aria-label="Dismiss notice">✕</button>
+      </div>
+
+      <!-- Workspace Content -->
+      <main class="content">
+        <!-- Global Toast -->
+        <div class="toast-bar" id="toastBar" hidden></div>
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span>Total Network Balance</span>
+                <span class="kpi-pill pill-teal">LIVE</span>
+              </div>
+              <div class="kpi-value mono" id="kpiBalance">₹ 12,50,000.00</div>
+              <div class="kpi-foot text-success">+4.8% vs yesterday</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span>Connected Panels</span>
+                <span class="kpi-pill pill-blue">3 / 3</span>
+              </div>
+              <div class="kpi-value mono">3 Online</div>
+              <div class="kpi-foot">Laser · Gold365 · 11xplay</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span>Active Client IDs</span>
+                <span class="kpi-pill pill-teal">SYNCED</span>
+              </div>
+              <div class="kpi-value mono" id="kpiUsers">6 Accounts</div>
+              <div class="kpi-foot">Manage credits &amp; locks</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-head">
+                <span>Pending Requests</span>
+                <span class="kpi-pill pill-warn" id="kpiPendingPill">3</span>
+              </div>
+              <div class="kpi-value mono" id="kpiPending">3 Open</div>
+              <div class="kpi-foot">Deposit &amp; withdraw queue</div>
+            </div>
+          </div>
+
+          <div class="section-row-head">
+            <h2>Integrated Exchange Panels</h2>
+            <span class="muted-sm">Open any panel inside the built-in console or launch the external domain directly</span>
+          </div>
+
+          <div class="panel-cards-grid">
+            <article class="p-card p-card-emerald p-card-ours">
+              <div class="p-card-top">
+                <div class="p-badge badge-emerald">APX</div>
+                <span class="online-tag"><span class="status-dot-sm"></span>OUR PANEL · 4ms</span>
+              </div>
+              <h3>Laser</h3>
+              <a href="/exchange" class="p-url mono">/exchange (Built-In) ↗</a>
+              <p>Our own Exchange with 3-level Back/Lay depth, Live Cricket Scorecard, Fancy markets &amp; 5 Provably-Fair Games.</p>
+              <div class="p-card-actions">
+                <button class="btn btn-primary btn-sm" data-launch-panel="apexexch" type="button">Open Inside Panel</button>
+                <a href="/exchange" class="btn btn-soft btn-sm">Open ↗</a>
+              </div>
+            </article>
+
+            <article class="p-card p-card-amber">
+              <div class="p-card-top">
+                <div class="p-badge badge-amber">G365</div>
+                <span class="online-tag"><span class="status-dot-sm"></span>OUR PANEL · 5ms</span>
+              </div>
+              <h3>Gold365</h3>
+              <a href="/gold365" class="p-url mono">/gold365 (Built-In) ↗</a>
+              <p>Black/gold &amp; violet exchange with Others sidebar, live 1/X/2 odds, QR Deposit &amp; WhatsApp support.</p>
+              <div class="p-card-actions">
+                <button class="btn btn-primary btn-sm" data-launch-panel="gold365" type="button">Open Inside Panel</button>
+                <a href="/gold365" class="btn btn-soft btn-sm">Open ↗</a>
+              </div>
+            </article>
+
+            <article class="p-card p-card-rose">
+              <div class="p-card-top">
+                <div class="p-badge badge-rose">11X</div>
+                <span class="online-tag"><span class="status-dot-sm"></span>OUR PANEL · 5ms</span>
+              </div>
+              <h3>11xplay</h3>
+              <a href="/11xplay" class="p-url mono">/11xplay (Built-In) ↗</a>
+              <p>Clean white/blue exchange with dual banners, racing strips, live odds, QR Deposit &amp; WhatsApp support.</p>
+              <div class="p-card-actions">
+                <button class="btn btn-primary btn-sm" data-launch-panel="11xplay" type="button">Open Inside Panel</button>
+                <a href="/11xplay" class="btn btn-soft btn-sm">Open ↗</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-head">
+                <h3>Recent Ledger Activity</h3>
+                <button class="btn-link" data-jump="statement" type="button">View All →</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Panel</th>
+                      <th>Description</th>
+                      <th>Type</th>
+                      <th class="text-right">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentLedgerBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Quick Operator Actions</h3>
+              </div>
+              <div class="quick-actions-list">
+                <button class="qa-item" id="qaCreateUser" type="button">
+                  <span class="qa-icon">+</span>
+                  <div>
+                    <strong>Create New Client ID</strong>
+                    <span>Add Master, Agent, or User account</span>
+                  </div>
+                </button>
+                <button class="qa-item" data-jump="requests" type="button">
+                  <span class="qa-icon">₹</span>
+                  <div>
+                    <strong>Process Deposit / Withdraw</strong>
+                    <span>Approve or reject pending requests</span>
+                  </div>
+                </button>
+                <button class="qa-item" data-jump="reports" type="button">
+                  <span class="qa-icon">%</span>
+                  <div>
+                    <strong>Check P&amp;L Breakdown</strong>
+                    <span>Performance across all 3 panels</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: INTEGRATED PANELS CONSOLE -->
+        <section class="view" id="view-panels">
+          <div class="console-shell" id="consoleShell">
+            <div class="console-toolbar">
+              <div class="console-tabs" role="tablist">
+                <button class="console-tab active" data-panel="apexexch" type="button">
+                  <span class="qp-dot dot-emerald"></span>Laser <span class="mono muted-xs">/exchange</span>
+                </button>
+                <button class="console-tab" data-panel="gold365" type="button">
+                  <span class="qp-dot dot-amber"></span>Gold365 <span class="mono muted-xs">/gold365</span>
+                </button>
+                <button class="console-tab" data-panel="11xplay" type="button">
+                  <span class="qp-dot dot-rose"></span>11xplay <span class="mono muted-xs">/11xplay</span>
+                </button>
+              </div>
+
+              <div class="console-actions">
+                <div class="seg-control">
+                  <button class="seg-btn active" data-mode="smart" type="button">Smart UI</button>
+                  <button class="seg-btn" data-mode="iframe" type="button">Direct Frame</button>
+                </div>
+                <button class="icon-btn" id="expandConsoleBtn" type="button" title="Expand / Restore">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <a href="https://Laser247.zip" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm" id="consoleExternalBtn">Open External ↗</a>
+              </div>
+            </div>
+
+            <div class="console-url-bar mono">
+              <span class="url-secure">🔒 <span id="consoleUrlText">https://Laser247.zip</span></span>
+              <span id="consoleMetaText">Ping: 24ms · Status: Online · Demo Simulation Active</span>
+            </div>
+
+            <!-- Smart UI Panel View -->
+            <div class="console-body" id="smartConsoleBody">
+              <div class="smart-grid">
+                <div class="smart-main">
+                  <div class="subtabs">
+                    <button class="subtab active" data-subtab="exchange" type="button">Live Exchange</button>
+                    <button class="subtab" data-subtab="casino" type="button">Casino &amp; Crash</button>
+                    <div class="subtab-spacer"></div>
+                    <select id="sportFilterSelect" class="select-sm" aria-label="Filter sport">
+                      <option value="all">All Sports</option>
+                      <option value="cricket">Cricket</option>
+                      <option value="football">Football</option>
+                      <option value="tennis">Tennis</option>
+                    </select>
+                  </div>
+
+                  <div class="subpane active" id="subpane-exchange">
+                    <div class="table-wrap">
+                      <table class="data-table odds-table">
+                        <thead>
+                          <tr>
+                            <th>Event / Market</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Back (1)</th>
+                            <th class="text-center">Lay (1)</th>
+                            <th class="text-center">Back (2)</th>
+                            <th class="text-center">Lay (2)</th>
+                          </tr>
+                        </thead>
+                        <tbody id="oddsBody"></tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="subpane" id="subpane-casino">
+                    <div class="casino-grid" id="casinoGrid"></div>
+                  </div>
+                </div>
+
+                <!-- Quick Bet Slip -->
+                <aside class="slip-panel">
+                  <div class="slip-head">
+                    <h4>Quick Bet Slip</h4>
+                    <span class="kpi-pill pill-teal" id="slipPanelTag">Laser247</span>
+                  </div>
+
+                  <div class="slip-empty" id="slipEmpty">
+                    Click any <strong>Back</strong> (blue) or <strong>Lay</strong> (pink) odd to calculate return and place a simulated slip.
+                  </div>
+
+                  <form id="slipForm" class="slip-form" hidden>
+                    <div class="slip-box" id="slipBox">
+                      <div class="slip-box-top">
+                        <span class="slip-type" id="slipType">BACK</span>
+                        <button type="button" id="slipClear" class="btn-link">Clear</button>
+                      </div>
+                      <div class="slip-event" id="slipEvent">—</div>
+                      <div class="slip-runner" id="slipRunner">—</div>
+                    </div>
+
+                    <div class="field">
+                      <label>Odds</label>
+                      <input type="text" id="slipOdds" class="mono" readonly />
+                    </div>
+                    <div class="field">
+                      <label>Stake (₹)</label>
+                      <input type="number" id="slipStake" class="mono" min="100" step="100" value="1000" />
+                    </div>
+
+                    <div class="quick-stakes">
+                      <button type="button" data-amt="500">+500</button>
+                      <button type="button" data-amt="1000">1K</button>
+                      <button type="button" data-amt="5000">5K</button>
+                      <button type="button" data-amt="10000">10K</button>
+                    </div>
+
+                    <div class="slip-calc mono">
+                      <div><span>Profit / Return</span><strong id="slipReturn" class="text-success">₹ 0.00</strong></div>
+                      <div><span>Exposure</span><strong id="slipExp" class="text-danger">₹ 0.00</strong></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-sm">Place Demo Slip</button>
+                  </form>
+                </aside>
+              </div>
+            </div>
+
+            <!-- Direct Iframe View -->
+            <div class="console-body" id="iframeConsoleBody" hidden>
+              <div class="iframe-banner">
+                <span>Attempting to frame <strong class="mono" id="iframeUrlLabel">https://Laser247.zip</strong>. Some external sites block iframe embedding with browser security headers (<code>X-Frame-Options</code> / CSP).</span>
+                <div class="iframe-banner-btns">
+                  <button class="btn btn-soft btn-sm" id="backToSmartBtn" type="button">Back to Smart UI</button>
+                  <a href="https://Laser247.zip" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="iframeOpenBtn">Open in New Tab ↗</a>
+                </div>
+              </div>
+              <iframe id="panelIframe" class="panel-iframe" title="External Panel View" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: CLIENT / USERS -->
+        <section class="view" id="view-users">
+          <div class="card">
+            <div class="card-head wrap">
+              <div>
+                <h3>Client &amp; Downline Management</h3>
+                <p class="muted-sm">Create IDs, adjust deposit/withdrawal credits, and toggle account lock status.</p>
+              </div>
+              <div class="card-tools">
+                <input type="search" id="userSearchInput" class="input-sm" placeholder="Search username or panel..." />
+                <button class="btn btn-primary btn-sm" id="openCreateUserBtn" type="button">+ Create User</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Role</th>
+                    <th>Created By</th>
+                    <th>Panel</th>
+                    <th class="text-right">Share %</th>
+                    <th class="text-right">Credit Limit</th>
+                    <th class="text-right">Balance</th>
+                    <th class="text-center">Account</th>
+                    <th class="text-center">Bet Lock</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: LIVE BET MONITOR -->
+        <section class="view" id="view-bets">
+          <div class="card">
+            <div class="card-head wrap">
+              <div>
+                <h3>Live Bet &amp; Market Exposure Monitor</h3>
+                <p class="muted-sm">Track matched/open bets across Laser247, Gold365, and 11xplay. Settle or void demo positions live.</p>
+              </div>
+              <div class="card-tools">
+                <select id="betsPanelFilter" class="select-sm">
+                  <option value="all">All Panels</option>
+                  <option value="Laser247">Laser247</option>
+                  <option value="Gold365">Gold365</option>
+                  <option value="11xplay">11xplay</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Bet ID</th>
+                    <th>User</th>
+                    <th>Panel</th>
+                    <th>Selection</th>
+                    <th>Side</th>
+                    <th class="text-right">Odds</th>
+                    <th class="text-right">Stake</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-right">Settle (Demo)</th>
+                  </tr>
+                </thead>
+                <tbody id="betsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: DEPOSIT / WITHDRAW REQUESTS -->
+        <section class="view" id="view-requests">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Deposit &amp; Withdrawal Queue</h3>
+                <p class="muted-sm">Review simulated UPI / bank requests and approve or reject to update balances live.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Req ID</th>
+                    <th>User ID</th>
+                    <th>Panel</th>
+                    <th>Type</th>
+                    <th>Method</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-center">Proof</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: ACCOUNT STATEMENT -->
+        <section class="view" id="view-statement">
+          <div class="card">
+            <div class="card-head wrap">
+              <div>
+                <h3>Account Statement &amp; Ledger</h3>
+                <p class="muted-sm">Complete audit trail of credits, withdrawals, settlements, and demo slips.</p>
+              </div>
+              <div class="card-tools">
+                <select id="statementPanelFilter" class="select-sm">
+                  <option value="all">All Panels</option>
+                  <option value="Laser247">Laser247</option>
+                  <option value="Gold365">Gold365</option>
+                  <option value="11xplay">11xplay</option>
+                  <option value="RolexPanel">RolexPanel</option>
+                </select>
+                <button class="btn btn-soft btn-sm" id="exportCsvBtn" type="button">Export CSV</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Panel</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th class="text-right">Odds</th>
+                    <th class="text-right">Amount</th>
+                    <th class="text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="statementTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: P&L REPORTS -->
+        <section class="view" id="view-reports">
+          <div class="reports-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Profit &amp; Loss by Panel</h3>
+                <span class="kpi-pill pill-teal">DEMO SUMMARY</span>
+              </div>
+              <div class="bar-chart" id="pnlBarChart"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Turnover Distribution</h3>
+              </div>
+              <div class="turnover-list" id="turnoverList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: AUDIT LOGS -->
+        <section class="view" id="view-audit">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Security &amp; Operator Audit Logs</h3>
+                <p class="muted-sm">Immutable SQLite log of logins, credit entries, locks, bets, and password changes.</p>
+              </div>
+              <button class="btn btn-soft btn-sm" id="refreshAuditBtn" type="button">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp (UTC)</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Target / Detail</th>
+                    <th>IP</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <div class="card">
+              <h3>Security &amp; Session</h3>
+              <form id="passwordForm" class="settings-form">
+                <div class="field">
+                  <label>Current Password</label>
+                  <input type="password" id="currPassInput" placeholder="Enter current password" required />
+                </div>
+                <div class="field">
+                  <label>New Password</label>
+                  <input type="password" id="newPassInput" placeholder="Min. 6 characters" minlength="6" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Connected Panel Endpoints</h3>
+              <div class="endpoint-list">
+                <div class="endpoint-row">
+                  <span class="qp-dot dot-emerald"></span>
+                  <div><strong>Laser</strong><div class="mono muted-xs">/exchange · Built-In</div></div>
+                  <a href="/exchange" class="btn btn-primary btn-sm">Open ↗</a>
+                </div>
+                <div class="endpoint-row">
+                  <span class="qp-dot dot-amber"></span>
+                  <div><strong>Aurum365 (Gold365)</strong><div class="mono muted-xs">/gold365 · Built-In</div></div>
+                  <a href="/gold365" class="btn btn-soft btn-sm">Open ↗</a>
+                </div>
+                <div class="endpoint-row">
+                  <span class="qp-dot dot-rose"></span>
+                  <div><strong>ElevenX (11xplay)</strong><div class="mono muted-xs">/11xplay · Built-In</div></div>
+                  <a href="/11xplay" class="btn btn-soft btn-sm">Open ↗</a>
+                </div>
+              </div>
+              <hr class="divider" />
+              <div class="health-status mono" id="serverHealthBox">Backend Status: Checking...</div>
+              <div class="provider-status-list" id="providerStatusList"></div>
+            </div>
+
+            <!-- Per-Admin WhatsApp Support Number -->
+            <div class="card">
+              <h3>My WhatsApp Support Number</h3>
+              <p class="muted-sm">Shown <strong>only to your own users</strong> on the floating WhatsApp button. Include country code (e.g. <code>919876543210</code>).</p>
+              <form id="whatsappForm" class="settings-form">
+                <div class="field">
+                  <label>WhatsApp Number (digits only)</label>
+                  <input type="text" id="whatsappNumberInput" class="mono" placeholder="919876543210" />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Save WhatsApp Number</button>
+              </form>
+            </div>
+
+            <!-- Per-Admin Multiple Payment QR Codes -->
+            <div class="card">
+              <h3>My Payment QR Codes</h3>
+              <p class="muted-sm">Upload multiple UPI / scanner QR codes. Only your own users see these QR codes when depositing.</p>
+              <form id="qrUploadForm" class="settings-form">
+                <div class="field">
+                  <label>QR Label</label>
+                  <input type="text" id="qrLabelInput" placeholder="e.g. PhonePe Main / GPay 2" required />
+                </div>
+                <div class="field">
+                  <label>UPI ID (optional)</label>
+                  <input type="text" id="qrUpiInput" class="mono" placeholder="merchant@upi" />
+                </div>
+                <div class="field">
+                  <label>QR Image (PNG / JPG / WEBP, max 5MB)</label>
+                  <input type="file" id="qrFileInput" accept="image/png,image/jpeg,image/webp" required />
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">+ Upload QR Code</button>
+              </form>
+              <div class="qr-admin-grid" id="qrAdminGrid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create User Modal -->
+  <div class="modal-backdrop" id="createUserModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Create Client / Downline ID</h3>
+        <button class="icon-btn" id="closeCreateUserBtn" type="button">✕</button>
+      </div>
+      <form id="createUserForm" class="modal-form">
+        <div class="field">
+          <label>Username / ID</label>
+          <input type="text" id="newUserName" placeholder="e.g. RP_M108" required />
+        </div>
+        <div class="field">
+          <label>Initial Password (min. 6 chars)</label>
+          <input type="password" id="newUserPassword" placeholder="Strong password" minlength="6" required />
+        </div>
+        <div class="field">
+          <label>Role Tier</label>
+          <select id="newUserRole"></select>
+        </div>
+        <div class="field">
+          <label>Assigned Panel</label>
+          <select id="newUserPanel">
+            <option value="Laser247">Laser247 (Laser247.zip)</option>
+            <option value="Gold365">Gold365 (Gold365.camp)</option>
+            <option value="11xplay">11xplay (11xplay.cx)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Initial Credit / Balance (₹)</label>
+          <input type="number" id="newUserCredit" min="0" step="500" value="50000" required />
+        </div>
+        <div class="field">
+          <label>Partnership / Share (%)</label>
+          <input type="number" id="newUserShare" min="0" max="100" step="5" value="20" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" id="cancelCreateUserBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Deposit / Withdraw Modal -->
+  <div class="modal-backdrop" id="dwModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="dwModalTitle">Deposit / Withdraw Credit</h3>
+        <button class="icon-btn" id="closeDwBtn" type="button">✕</button>
+      </div>
+      <form id="dwForm" class="modal-form">
+        <div class="field">
+          <label>Selected User ID</label>
+          <input type="text" id="dwUserId" class="mono" readonly />
+        </div>
+        <div class="field">
+          <label>Transaction Type</label>
+          <select id="dwType">
+            <option value="DEPOSIT">Deposit (Add Credit)</option>
+            <option value="WITHDRAW">Withdraw (Deduct Credit)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Amount (₹)</label>
+          <input type="number" id="dwAmount" min="100" step="500" value="10000" required />
+        </div>
+        <div class="field">
+          <label>Remark</label>
+          <input type="text" id="dwRemark" placeholder="Optional note (e.g. UPI Ref)" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" id="cancelDwBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset User Password Modal -->
+  <div class="modal-backdrop" id="resetPwModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Reset User Password</h3>
+        <button class="icon-btn" id="closeResetPwBtn" type="button">✕</button>
+      </div>
+      <form id="resetPwForm" class="modal-form">
+        <input type="hidden" id="resetPwUserId" />
+        <div class="field">
+          <label>Account</label>
+          <input type="text" id="resetPwUsername" class="mono" readonly />
+        </div>
+        <div class="field">
+          <label>New Password (min. 6 chars)</label>
+          <input type="password" id="resetPwInput" minlength="6" placeholder="Enter new password" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" id="cancelResetPwBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Screenshot Proof Viewer Modal -->
+  <div class="modal-backdrop" id="proofModal" hidden>
+    <div class="modal-card proof-modal-card">
+      <div class="modal-head">
+        <h3 id="proofModalTitle">Transaction Proof</h3>
+        <button class="icon-btn" id="closeProofBtn" type="button">✕</button>
+      </div>
+      <div class="proof-img-wrap">
+        <img id="proofModalImg" src="" alt="Payment screenshot proof" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Super Admin Add / Mint Tokens Modal -->
+  <div class="modal-backdrop" id="mintModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Add Coins to Treasury (Super Admin)</h3>
+        <button class="icon-btn" id="closeMintBtn" type="button">✕</button>
+      </div>
+      <form id="mintForm" class="modal-form">
+        <div class="field">
+          <label>Coin Amount (₹)</label>
+          <input type="number" id="mintAmount" min="100" step="1000" value="100000" required class="mono" />
+        </div>
+        <div class="field">
+          <label>Note / Remark</label>
+          <input type="text" id="mintRemark" placeholder="e.g. Monthly treasury top-up" />
+        </div>
+        <p class="muted-xs">Coins added here enter your Super Admin balance and circulate down the chain to Super Masters → Masters → Agents → Users via D/W transfers.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-soft" id="cancelMintBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Mint &amp; Add Coins</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js?v=4"></script>
+</body>
+</html>

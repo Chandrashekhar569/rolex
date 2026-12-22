@@ -1,0 +1,155 @@
+/* Aurum365 (Gold365-Style) — Jet Black, Metallic Gold & Electric Violet */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: #f1f5f9; color: #111827; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+.g-top {
+  background: #09090b;
+  padding: 0.65rem 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.g-brand { text-decoration: none; display: flex; flex-direction: column; line-height: 0.95; }
+.g-brand-main {
+  font-size: 1.7rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fef08a 0%, #eab308 60%, #a16207 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.g-brand-main span { color: #fff; -webkit-text-fill-color: #fde047; }
+.g-brand small { font-size: 0.56rem; letter-spacing: 0.25em; color: #a1a1aa; margin-top: 2px; }
+
+.g-top-right, .g-auth-grp { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+.g-link { color: #e4e4e7; text-decoration: none; font-size: 0.8rem; font-weight: 600; padding: 0 0.4rem; }
+.g-link:hover { color: #facc15; }
+.g-btn { border: 0; border-radius: 5px; padding: 0.42rem 0.85rem; font-weight: 800; font-size: 0.78rem; cursor: pointer; font-family: inherit; }
+.g-btn-white { background: #fff; color: #09090b; }
+.g-btn-green { background: #16a34a; color: #fff; }
+.g-btn-red { background: #dc2626; color: #fff; }
+.g-btn-dark { background: #27272a; color: #fff; border: 1px solid #3f3f46; }
+.g-pill { background: #18181b; border: 1px solid #3f3f46; color: #fff; padding: 0.34rem 0.65rem; border-radius: 5px; font-size: 0.75rem; }
+.g-exp b { color: #fda4af; }
+.g-user { color: #facc15; font-size: 0.75rem; font-weight: 700; }
+
+.g-nav {
+  background: linear-gradient(90deg, #6d28d9 0%, #7c3aed 55%, #5b21b6 100%);
+  display: flex;
+  overflow-x: auto;
+  padding: 0 0.5rem;
+}
+.g-nav button {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+.g-nav button:hover { background: rgba(255,255,255,0.12); }
+.g-nav button.active { border-bottom-color: #facc15; background: rgba(0,0,0,0.18); }
+
+.g-shell { display: grid; grid-template-columns: 205px minmax(0, 1fr); min-height: calc(100vh - 104px); }
+.g-side { background: #d4d4d8; border-right: 1px solid #a1a1aa; }
+.g-side-hdr { background: #09090b; color: #fff; font-weight: 800; font-size: 0.8rem; padding: 0.5rem 0.75rem; }
+.g-side-list { display: flex; flex-direction: column; }
+.g-side-list a, .g-side-list button {
+  text-decoration: none;
+  color: #18181b;
+  background: #e4e4e7;
+  border: 0;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 0.44rem 0.75rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.g-side-list a:hover, .g-side-list button:hover { background: #7c3aed; color: #fff; }
+
+.g-main { padding: 0.65rem; min-width: 0; }
+.hl-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; margin-bottom: 0.6rem; }
+.hl-card {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(109,40,217,0.28);
+}
+.hl-card strong { display: block; font-size: 0.76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-card span { font-size: 0.65rem; color: #e9d5ff; }
+
+.g-subtabs {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: #e2e8f0;
+  border: 1px solid #cbd5e1;
+  padding: 0.25rem;
+  border-radius: 5px;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+.g-subtabs button {
+  border: 0;
+  background: transparent;
+  color: #1e293b;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.74rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.g-subtabs button.active { background: #7c3aed; color: #fff; }
+.g-pills-right { margin-left: auto; display: flex; gap: 0.3rem; }
+.g-chip { font-size: 0.66rem; font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 999px; border: 1px solid #94a3b8; background: #fff; }
+
+.g-table-wrap { background: #fff; border: 1px solid #cbd5e1; border-radius: 5px; overflow-x: auto; }
+.g-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+.g-table th, .g-table td { border-bottom: 1px solid #e2e8f0; padding: 0.38rem 0.35rem; text-align: center; font-size: 0.8rem; }
+.g-table th { background: #f8fafc; font-weight: 800; font-size: 0.72rem; color: #334155; }
+.col-game { text-align: left !important; padding-left: 0.75rem !important; }
+.game-line { display: flex; align-items: center; gap: 0.5rem; }
+.game-line strong { display: block; font-size: 0.82rem; color: #0f172a; }
+.game-line small { font-size: 0.66rem; color: #64748b; }
+.g-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+.g-dot.live { background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,0.2); }
+.col-tags { white-space: nowrap; }
+.tag-pill { font-size: 0.58rem; font-weight: 800; padding: 1px 4px; border-radius: 3px; background: #e2e8f0; color: #334155; margin: 0 1px; }
+.tag-pill.bm { background: #fef3c7; color: #92400e; }
+.tag-pill.tv { background: #dcfce7; color: #166534; }
+
+.odd { width: 62px; height: 32px; border: 0; border-radius: 3px; font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 0.8rem; cursor: pointer; color: #0f172a; }
+.odd.b { background: #72bbfa; }
+.odd.l { background: #faa9ba; }
+.odd.muted-o { opacity: 0.45; cursor: default; }
+
+.wa-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 200;
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 3px solid #fff; background: linear-gradient(145deg, #22c55e, #15803d);
+  color: #fff; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,0.32);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
+}
+.wa-fab small { font-size: 0.5rem; letter-spacing: 0.06em; font-weight: 800; }
+
+@media (max-width: 960px) {
+  .g-shell { grid-template-columns: 1fr; }
+  .hl-strip { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laser — Biggest Sports Exchange &amp; Live Casino</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303235c'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%235db7e8' font-family='Arial,sans-serif' font-weight='900' font-size='18'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/exchange.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOP ROYAL-BLUE HEADER BAR (Inline Login / Demo / Signup)
+       ========================================================= -->
+  <header class="portal-topbar">
+    <a href="/exchange" class="brand-wordmark" data-nav="home" aria-label="Laser Home">
+      <span class="bw-main">LASER</span>
+      <span class="bw-sub">EXCHANGE</span>
+    </a>
+
+    <!-- Logged-Out Inline Login Form (Exact Classic Exchange Style) -->
+    <form class="inline-auth" id="inlineAuthForm">
+      <span class="inline-user-ico" aria-hidden="true">👤</span>
+      <input type="text" id="topUser" placeholder="Username" autocomplete="username" required />
+      <input type="password" id="topPass" placeholder="Password" autocomplete="current-password" required />
+      <button type="submit" class="top-btn top-btn-red">Login →</button>
+      <button type="button" class="top-btn top-btn-red" id="demoIdBtn">Login With Demo ID →</button>
+      <button type="button" class="top-btn top-btn-green" id="openSignupBtn">Signup</button>
+    </form>
+
+    <!-- Logged-In Wallet & Controls (Exact Classic Exchange Header) -->
+    <div class="inline-wallet" id="inlineWallet" hidden>
+      <div class="iw-center">
+        <div class="iw-search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="topSearchInput" placeholder="Search events, cricket, games..." />
+        </div>
+        <button type="button" class="top-btn top-btn-green top-btn-dw" id="openDepositBtn">💰 DEPOSIT</button>
+        <button type="button" class="top-btn top-btn-red top-btn-dw" id="openWithdrawBtn">💸 WITHDRAWAL</button>
+      </div>
+      <div class="iw-right">
+        <div class="iw-pill iw-bal-dark">
+          <span class="iw-label">Bal</span> <strong class="mono" id="exBalance">0</strong>
+          <span class="iw-label" style="margin-left:6px">Exp</span> <strong class="mono iw-exp-val" id="exExposure">0</strong>
+        </div>
+        <div class="iw-pill iw-user-dark">
+          <span aria-hidden="true">👤</span>
+          <strong class="mono" id="exUserPill">DEMO</strong>
+        </div>
+        <div class="account-dd-wrap">
+          <button type="button" class="iw-pill iw-acct-btn" id="myAccountBtn">👤 My Account ▾</button>
+          <div class="account-dd" id="myAccountMenu" hidden>
+            <button type="button" data-nav="mybets">My Bets</button>
+            <button type="button" id="ddDepositBtn">Deposit Request</button>
+            <button type="button" id="ddWithdrawBtn">Withdraw Request</button>
+            <a href="/" id="adminLinkBtn">Admin Panel</a>
+            <button type="button" class="dd-logout" id="exLogoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SKY-BLUE HORIZONTAL NAVIGATION BAR
+       ========================================================= -->
+  <nav class="sky-navbar" id="skyNavbar">
+    <button class="sky-link active" data-nav="home" type="button">Home</button>
+    <button class="sky-link" data-nav="inplay" type="button">In-Play</button>
+    <button class="sky-link" data-nav="cricket" type="button">Cricket</button>
+    <button class="sky-link" data-nav="football" type="button">Football</button>
+    <button class="sky-link" data-nav="tennis" type="button">Tennis</button>
+    <button class="sky-link sky-purple" data-nav="crash" type="button">Crash Games</button>
+    <button class="sky-link sky-purple" data-nav="live" type="button">Casino</button>
+    <button class="sky-link sky-red" data-nav="sportsbook" type="button">Sports Book <span class="nav-new">NEW</span></button>
+    <button class="sky-link" data-nav="table" type="button">Table Games</button>
+    <button class="sky-link" data-nav="slots" type="button">Slots</button>
+    <button class="sky-link" data-nav="football" type="button">Horse Racing</button>
+    <button class="sky-link" data-nav="tennis" type="button">Kabaddi</button>
+    <button class="sky-link" data-nav="football" type="button">Basketball</button>
+    <button class="sky-link" data-nav="tennis" type="button">Table Tennis</button>
+    <button class="sky-link" data-nav="mybets" type="button">My Bets</button>
+  </nav>
+
+  <!-- Slim Dark News Bar -->
+  <div class="news-bar">
+    <span class="news-label">🎙 News</span>
+    <span class="news-text" id="newsTicker">Live Cricket Scores (CricketData.org) · Real Sports Odds (The Odds API) · Play 5 animated instant games (Apex Crash, Dice, Coin Flip, Color Spin, Mines Turbo) directly from this page!</span>
+  </div>
+
+  <!-- Toast Notice -->
+  <div class="page-toast" id="exToast" hidden></div>
+
+  <!-- =========================================================
+       MAIN PORTAL WRAPPER (Matches Screenshot Proportions)
+       ========================================================= -->
+  <main class="portal-wrap">
+    <!-- HOME VIEW (Always Visible — Guest Browse Enabled!) -->
+    <section class="ex-pane active" id="pane-home">
+      <!-- 1. HUGE Panoramic Hero Banner -->
+      <div class="hero-banner" style="background-image:url('/assets/hero-banner.jpg')">
+        <div class="hero-scrim"></div>
+        <div class="hero-title-wrap">
+          <div class="hero-big-text">
+            <span>BIGGEST</span>
+            <span>EXCHANGE</span>
+          </div>
+          <div class="hero-cta-strip">
+            <button type="button" class="top-btn top-btn-red" data-play-game="apex-crash">🚀 Play Crash</button>
+            <button type="button" class="top-btn top-btn-green" data-play-game="mines-turbo">💎 Play Mines</button>
+            <button type="button" class="top-btn top-btn-navy" data-nav="cricket">🏏 Live Cricket</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Two-Column Feature Row (Sports + Sports Count List | Sports Book) -->
+      <div class="feature-two-col">
+        <!-- LEFT: Sports Collage + Right Vertical Count List -->
+        <div class="feature-card sports-combo">
+          <div class="fc-img-wrap" data-nav="inplay">
+            <img src="/assets/sports-card.jpg" alt="Sports Exchange" />
+            <div class="fc-overlay-label">SPORTS</div>
+          </div>
+          <div class="fc-count-list" id="sportsCountList">
+            <button type="button" data-nav="cricket"><span>Cricket</span><b id="sc-cricket">2</b></button>
+            <button type="button" data-nav="football"><span>Football</span><b id="sc-football">2</b></button>
+            <button type="button" data-nav="tennis"><span>Tennis</span><b id="sc-tennis">2</b></button>
+            <button type="button" data-nav="inplay"><span>In-Play</span><b id="sc-inplay">4</b></button>
+            <button type="button" data-nav="football"><span>Basketball</span><b>7</b></button>
+            <button type="button" data-nav="football"><span>Baseball</span><b>0</b></button>
+            <button type="button" data-nav="tennis"><span>Table Tennis</span><b>18</b></button>
+            <button type="button" data-nav="football"><span>Volleyball</span><b>3</b></button>
+            <button type="button" data-nav="football"><span>Ice Hockey</span><b>10</b></button>
+            <button type="button" data-nav="tennis"><span>Kabaddi</span><b>0</b></button>
+            <button type="button" data-nav="football"><span>Rugby</span><b>0</b></button>
+            <button type="button" data-nav="tennis"><span>Darts</span><b>1</b></button>
+          </div>
+          <div class="fc-caption">Sports</div>
+        </div>
+
+        <!-- RIGHT: Sports Book -->
+        <div class="feature-card" data-nav="sportsbook">
+          <div class="fc-img-wrap full">
+            <img src="/assets/sportsbook-card.jpg" alt="Sports Book" />
+            <div class="fc-overlay-label right">SPORTS<span>BOOK</span></div>
+          </div>
+          <div class="fc-caption">Sports Book</div>
+        </div>
+      </div>
+
+      <!-- 3. 4-Column Rich Visual Casino & Games Grid -->
+      <div class="portal-section-head">
+        <h2>Featured Games &amp; Live Casino</h2>
+        <div class="psc-tabs">
+          <button type="button" class="psc-tab active" data-cat-filter="all">All (16)</button>
+          <button type="button" class="psc-tab" data-cat-filter="crash">Playable Now (5)</button>
+          <button type="button" class="psc-tab" data-cat-filter="live">Live Casino</button>
+          <button type="button" class="psc-tab" data-cat-filter="table">Table Games</button>
+          <button type="button" class="psc-tab" data-cat-filter="slots">Slots</button>
+        </div>
+      </div>
+      <div class="casino-four-grid" id="homeGamesGrid"></div>
+
+      <!-- 4. Live In-Play Sports Exchange Odds Table -->
+      <div class="portal-section-head" style="margin-top:1.1rem;">
+        <h2>Live Sports Exchange Odds</h2>
+        <span class="muted-dark">Click any match for full 3-level Market Depth, Live Cricket Scorecard &amp; Fancy</span>
+      </div>
+      <div class="exchange-panel-card">
+        <div class="table-wrap">
+          <table class="classic-odds-table">
+            <thead>
+              <tr>
+                <th class="col-left">Match / Competition</th>
+                <th>Back (1)</th>
+                <th>Lay (1)</th>
+                <th>Back (2)</th>
+                <th>Lay (2)</th>
+              </tr>
+            </thead>
+            <tbody id="homeSportsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH DETAIL / SPORTSBOOK VIEW (3-Level Depth + Scorecard + Bet Slip) -->
+    <section class="ex-pane" id="pane-match">
+      <div class="match-detail-grid">
+        <div class="md-left">
+          <div class="md-topbar">
+            <button type="button" class="top-btn top-btn-navy" data-nav="home">← Back Home</button>
+            <div class="risk-controls" id="riskControls" hidden>
+              <button type="button" class="top-btn top-btn-red" id="btnToggleSuspend">Suspend</button>
+              <button type="button" class="top-btn top-btn-navy" id="btnToggleBall">Ball Running</button>
+            </div>
+          </div>
+
+          <!-- Live Cricket Scorecard -->
+          <div class="scorecard" id="scorecardBox" hidden>
+            <div class="sc-top">
+              <div>
+                <span class="sc-comp" id="scComp">LIVE CRICKET</span>
+                <h2 id="scTitle">India vs Australia</h2>
+              </div>
+              <div class="sc-score mono">
+                <span id="scTeam">IND</span>
+                <strong id="scRuns">0/0</strong>
+                <span id="scOvers">(0.0 ov)</span>
+              </div>
+            </div>
+            <div class="sc-mid">
+              <div class="sc-stats mono">
+                <span>CRR: <b id="scCrr">0.00</b></span>
+                <span>RRR: <b id="scRrr">—</b></span>
+                <span>Need: <b id="scNeed">—</b></span>
+              </div>
+              <div class="sc-balls" id="scBalls"></div>
+            </div>
+            <div class="sc-bottom mono">
+              <span id="scBatsmen">—</span>
+              <span id="scBowler">—</span>
+            </div>
+          </div>
+
+          <!-- 3-Level Exchange Market Depth -->
+          <div class="ex-card">
+            <div class="ec-head">
+              <h3 id="mbTitle">Match Odds</h3>
+              <span class="ec-status" id="mcStatus">OPEN</span>
+            </div>
+            <div class="odds-wrap">
+              <div class="odds-overlay" id="marketOverlay" hidden><span id="marketOverlayText">SUSPENDED</span></div>
+              <table class="classic-odds-table">
+                <thead>
+                  <tr>
+                    <th class="col-left">Selection</th>
+                    <th colspan="3" class="hdr-back">BACK</th>
+                    <th colspan="3" class="hdr-lay">LAY</th>
+                  </tr>
+                </thead>
+                <tbody id="depthBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bookmaker -->
+          <div class="ex-card">
+            <div class="ec-head"><h3>Bookmaker (0% Commission)</h3><span class="ec-status">ACTIVE</span></div>
+            <div class="bm-grid" id="bmGrid"></div>
+          </div>
+
+          <!-- Fancy Markets -->
+          <div class="ex-card" id="fancyCard" hidden>
+            <div class="ec-head"><h3>Session / Fancy Markets (Yes / No)</h3></div>
+            <div class="fancy-list" id="fancyList"></div>
+          </div>
+        </div>
+
+        <!-- Sticky Right Bet Slip -->
+        <aside class="md-slip">
+          <div class="slip-hdr">
+            <h3>Bet Slip</h3>
+            <span class="mono" id="slipCount">0</span>
+          </div>
+          <div class="slip-empty" id="slipEmpty">Click any Back (blue) or Lay (pink) odd to place a bet.</div>
+          <form id="slipForm" class="slip-form" hidden>
+            <div class="slip-sel" id="slipSel">
+              <div class="slip-sel-top">
+                <span id="slipSide">BACK</span>
+                <button type="button" id="slipClose">✕</button>
+              </div>
+              <div class="slip-mkt" id="slipMkt">—</div>
+              <div class="slip-run" id="slipRun">—</div>
+            </div>
+            <div class="slip-row-2">
+              <label>Odds <input type="text" id="slipOdds" class="mono" readonly /></label>
+              <label>Stake (₹) <input type="number" id="slipStake" class="mono" min="100" step="100" value="1000" /></label>
+            </div>
+            <div class="quick-row">
+              <button type="button" data-q="100">100</button>
+              <button type="button" data-q="500">500</button>
+              <button type="button" data-q="1000">1K</button>
+              <button type="button" data-q="5000">5K</button>
+              <button type="button" data-q="MAX">MAX</button>
+            </div>
+            <div class="slip-summary mono">
+              <div><span>Profit</span><b class="text-green" id="slipProfit">₹ 0.00</b></div>
+              <div><span>Liability</span><b class="text-red" id="slipLiability">₹ 0.00</b></div>
+            </div>
+            <button type="submit" class="top-btn top-btn-green btn-block" id="slipSubmitBtn">Place Order</button>
+            <div class="slip-delay mono" id="slipDelayNote" hidden></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FILTERED SPORTS LIST VIEW -->
+    <section class="ex-pane" id="pane-sports-list">
+      <div class="portal-section-head">
+        <h2 id="sportsListTitle">In-Play &amp; Sports</h2>
+        <button type="button" class="top-btn top-btn-navy" data-nav="home">← Back Home</button>
+      </div>
+      <div class="exchange-panel-card">
+        <div class="table-wrap">
+          <table class="classic-odds-table">
+            <thead>
+              <tr>
+                <th class="col-left">Match / Competition</th>
+                <th>Back (1)</th><th>Lay (1)</th><th>Back (2)</th><th>Lay (2)</th>
+              </tr>
+            </thead>
+            <tbody id="filteredSportsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY BETS VIEW -->
+    <section class="ex-pane" id="pane-mybets">
+      <div class="portal-section-head">
+        <h2>My Open &amp; Settled Bets</h2>
+        <button type="button" class="top-btn top-btn-navy" data-nav="home">← Back Home</button>
+      </div>
+      <div class="exchange-panel-card">
+        <div class="table-wrap">
+          <table class="classic-odds-table">
+            <thead>
+              <tr>
+                <th class="col-left">Bet ID</th><th>Panel</th><th class="col-left">Selection</th><th>Side</th><th>Odds</th><th>Stake</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="myBetsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SIGNUP MODAL -->
+  <div class="modal-backdrop" id="signupModal" hidden>
+    <div class="modal-card">
+      <div class="gm-head">
+        <div><span class="badge-new">NEW PLAYER</span><h3>Create Your Account</h3></div>
+        <button class="top-btn top-btn-navy" id="signupCloseBtn" type="button">✕</button>
+      </div>
+      <form id="signupForm" class="signup-form">
+        <label>Username <input type="text" id="suUser" placeholder="Choose username (min 3 chars)" required /></label>
+        <label>Password <input type="password" id="suPass" placeholder="Min 6 characters" minlength="6" required /></label>
+        <div class="signup-err" id="suErr" hidden></div>
+        <button type="submit" class="top-btn top-btn-green btn-block">Create Account &amp; Start Playing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PLAYER DEPOSIT / WITHDRAW MODAL -->
+  <div class="modal-backdrop" id="walletModal" hidden>
+    <div class="modal-card">
+      <div class="gm-head">
+        <div><span class="badge-new">WALLET</span><h3 id="wmTitle">Deposit Request</h3></div>
+        <button class="top-btn top-btn-navy" id="wmCloseBtn" type="button">✕</button>
+      </div>
+      <div class="gm-choices two" style="margin-bottom:0.85rem">
+        <button type="button" class="choice-btn active" id="wmTabDeposit">+ Deposit</button>
+        <button type="button" class="choice-btn" id="wmTabWithdraw">− Withdraw</button>
+      </div>
+      <form id="walletReqForm" class="signup-form">
+        <!-- Admin-Uploaded Payment QR Scanners (Deposit only) -->
+        <div class="wm-qr-section" id="wmQrSection">
+          <div class="wm-qr-tabs" id="wmQrTabs"></div>
+          <div class="wm-qr-box" id="wmQrBox">
+            <div class="muted-xs" style="color:#94a3b8">No QR code uploaded by your admin yet.</div>
+          </div>
+        </div>
+
+        <label>Method
+          <select id="wmMethod">
+            <option value="UPI">UPI</option>
+            <option value="IMPS">IMPS / Bank Transfer</option>
+            <option value="USDT">USDT (TRC20)</option>
+          </select>
+        </label>
+        <label>Amount (₹) <input type="number" id="wmAmount" min="100" step="100" value="1000" required class="mono" /></label>
+        <div class="quick-row">
+          <button type="button" data-wm-q="500">500</button>
+          <button type="button" data-wm-q="1000">1K</button>
+          <button type="button" data-wm-q="5000">5K</button>
+          <button type="button" data-wm-q="10000">10K</button>
+          <button type="button" data-wm-q="25000">25K</button>
+        </div>
+        <label id="wmScreenshotLabel">Upload Payment Screenshot (PNG / JPG / WEBP)
+          <input type="file" id="wmScreenshotInput" accept="image/png,image/jpeg,image/webp" />
+        </label>
+        <div class="wm-ss-preview" id="wmSsPreview" hidden>
+          <img id="wmSsImg" src="" alt="Screenshot preview" />
+        </div>
+        <label>Reference / UTR / Note <input type="text" id="wmRemark" placeholder="Optional UTR number or account note" /></label>
+        <div class="signup-err" id="wmErr" hidden></div>
+        <button type="submit" class="top-btn top-btn-green btn-block" id="wmSubmitBtn">Submit Request</button>
+      </form>
+      <div class="wm-history">
+        <div class="wm-hist-head">My Recent Requests</div>
+        <div id="wmHistoryList" class="wm-hist-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANIMATED 5-GAME MODAL -->
+  <div class="modal-backdrop" id="gameModal" hidden>
+    <div class="modal-card game-modal-card">
+      <div class="gm-head">
+        <div><span class="badge-new">PROVABLY FAIR · REAL WALLET</span><h3 id="gmTitle">Apex Crash</h3></div>
+        <button class="top-btn top-btn-navy" id="gmCloseBtn" type="button">✕ Close</button>
+      </div>
+      <div class="gm-body" id="gmBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating 24x7 Customer Support Badge -->
+  <button type="button" class="support-fab" id="supportFab" aria-label="24x7 Customer Support">
+    <span class="sf-inner">
+      <strong>24×7</strong>
+      <small>SUPPORT</small>
+    </span>
+  </button>
+
+  <script src="/exchange.js"></script>
+</body>
+</html>

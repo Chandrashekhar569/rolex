@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurum365 — Live Exchange &amp; Casino</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23facc15' font-family='Arial,sans-serif' font-weight='900' font-size='15'%3EA3%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/gold365.css" />
+</head>
+<body data-panel="Gold365">
+  <!-- Jet-Black Header with Metallic Gold Wordmark -->
+  <header class="g-top">
+    <a href="/gold365" class="g-brand">
+      <span class="g-brand-main">AURUM<span>365</span></span>
+      <small>PRO EXCHANGE</small>
+    </a>
+
+    <div class="g-top-right">
+      <a href="/" class="g-link" data-admin-only hidden>Admin</a>
+      <a href="/exchange" class="g-link">Laser</a>
+      <div data-auth-out class="g-auth-grp">
+        <button type="button" class="g-btn g-btn-white" data-action="signup">Signup</button>
+        <button type="button" class="g-btn g-btn-white" data-action="login">Login</button>
+      </div>
+      <div data-auth-in hidden class="g-auth-grp">
+        <button type="button" class="g-btn g-btn-green" data-action="deposit">Deposit</button>
+        <button type="button" class="g-btn g-btn-red" data-action="withdraw">Withdraw</button>
+        <span class="g-pill mono">Bal <b data-bal>₹ 0</b></span>
+        <span class="g-pill g-exp mono">Exp <b data-exp>₹ 0</b></span>
+        <span class="g-user mono" data-uname>USER</span>
+        <button type="button" class="g-btn g-btn-dark" data-action="logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Electric Violet Horizontal Navbar -->
+  <nav class="g-nav">
+    <button class="active" data-action="filter" data-filter="all" type="button">HOME</button>
+    <button data-action="filter" data-filter="inplay" type="button">INPLAY</button>
+    <button data-action="filter" data-filter="cricket" type="button">CRICKET</button>
+    <button data-action="filter" data-filter="football" type="button">FOOTBALL</button>
+    <button data-action="filter" data-filter="tennis" type="button">TENNIS</button>
+    <button onclick="location.href='/exchange'" type="button">CASINO</button>
+    <button data-action="filter" data-filter="all" type="button">SPORTS BOOK</button>
+    <button data-action="filter" data-filter="football" type="button">HORSE RACING</button>
+    <button data-action="filter" data-filter="tennis" type="button">GREYHOUND</button>
+    <button data-action="filter" data-filter="cricket" type="button">KABADDI</button>
+    <button data-action="filter" data-filter="football" type="button">BASKETBALL</button>
+    <button data-action="filter" data-filter="all" type="button">POLITICS</button>
+  </nav>
+
+  <div class="g-shell">
+    <!-- Left Sidebar (Others + All Sports) -->
+    <aside class="g-side">
+      <div class="g-side-hdr">Others</div>
+      <div class="g-side-list">
+        <a href="/exchange">TP T20</a>
+        <a href="/exchange">TP 1 DAY</a>
+        <a href="/exchange">DT 1 DAY</a>
+        <a href="/exchange">32 CARDS</a>
+        <a href="/exchange">HI LOW</a>
+        <a href="/exchange">POKER</a>
+        <a href="/exchange">BACCARAT</a>
+        <a href="/exchange">ANDAR BAHAR</a>
+        <a href="/exchange">ROULETTE</a>
+        <a href="/exchange">WORLI MATKA</a>
+        <a href="/exchange">APEX CRASH</a>
+        <a href="/exchange">APEX DICE</a>
+        <a href="/exchange">MINES TURBO</a>
+      </div>
+      <div class="g-side-hdr">All Sports</div>
+      <div class="g-side-list g-sports">
+        <button data-action="filter" data-filter="cricket" type="button">+ Cricket</button>
+        <button data-action="filter" data-filter="football" type="button">+ Football</button>
+        <button data-action="filter" data-filter="tennis" type="button">+ Tennis</button>
+        <button data-action="filter" data-filter="inplay" type="button">+ In-Play</button>
+        <button data-action="filter" data-filter="all" type="button">+ All Events</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="g-main">
+      <!-- Top Purple Highlight Cards -->
+      <div class="hl-strip" id="highlightStrip"></div>
+
+      <!-- Compact Sub-Tabs -->
+      <div class="g-subtabs">
+        <button class="active" data-action="filter" data-filter="inplay" type="button">INPLAY</button>
+        <button data-action="filter" data-filter="cricket" type="button">CRICKET</button>
+        <button data-action="filter" data-filter="football" type="button">FOOTBALL</button>
+        <button data-action="filter" data-filter="tennis" type="button">TENNIS</button>
+        <button data-action="filter" data-filter="all" type="button">ALL</button>
+        <div class="g-pills-right">
+          <span class="g-chip">- LIVE</span>
+          <span class="g-chip">- VIRTUAL</span>
+          <span class="g-chip">- PREMIUM</span>
+        </div>
+      </div>
+
+      <!-- Classic 1 | X | 2 Back/Lay Exchange Table -->
+      <div class="g-table-wrap">
+        <table class="g-table">
+          <thead>
+            <tr>
+              <th class="col-game">Game</th>
+              <th class="col-tags"></th>
+              <th colspan="2">1</th>
+              <th colspan="2">X</th>
+              <th colspan="2">2</th>
+            </tr>
+          </thead>
+          <tbody id="marketsBody"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Per-Admin WhatsApp Support Button -->
+  <button type="button" class="wa-fab" data-action="whatsapp" aria-label="WhatsApp Support">
+    <strong>24×7</strong>
+    <small>SUPPORT</small>
+  </button>
+
+  <script src="/panel-core.js"></script>
+</body>
+</html>
