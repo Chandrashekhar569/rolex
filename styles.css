@@ -1824,3 +1824,61 @@ input[type="file"]::file-selector-button {
 input[type="file"]::file-selector-button:hover {
   filter: brightness(1.1);
 }
+
+/* Blinking Pending Request Alert (stops automatically when count === 0) */
+@keyframes pendingBlink {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+    border-color: rgba(245, 158, 11, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 18px 2px rgba(239, 68, 68, 0.45);
+    border-color: rgba(239, 68, 68, 0.9);
+  }
+}
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.1); }
+}
+.kpi-card.has-pending {
+  animation: pendingBlink 1.2s ease-in-out infinite;
+  background: linear-gradient(155deg, var(--surface) 0%, rgba(245, 158, 11, 0.08) 100%);
+}
+.side-badge.blinking {
+  background: #ef4444 !important;
+  color: #fff !important;
+  animation: badgePulse 1s ease-in-out infinite;
+}
+.pending-alert-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: var(--radius);
+  border: 2px solid #f59e0b;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.12));
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  animation: pendingBlink 1.2s ease-in-out infinite;
+}
+.alert-blink-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ef4444;
+  flex-shrink: 0;
+  animation: badgePulse 0.85s ease-in-out infinite;
+}
+.alert-cta {
+  margin-left: auto;
+  color: #d97706;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+[data-theme="dark"] .alert-cta { color: #fcd34d; }

@@ -246,7 +246,7 @@ function seedIfEmpty() {
   db.prepare("DELETE FROM panel_endpoints WHERE id = 'laser247'").run();
   upsertPanel.run(
     "gold365",
-    "Aurum365 (Gold365)",
+    "Gold365",
     "/gold365",
     "/gold365",
     "#f59e0b",
@@ -256,7 +256,7 @@ function seedIfEmpty() {
   );
   upsertPanel.run(
     "11xplay",
-    "ElevenX (11xplay)",
+    "11xplay",
     "/11xplay",
     "/11xplay",
     "#0284c7",
@@ -295,10 +295,15 @@ function seedIfEmpty() {
     const adminRes = insUser.run(adminUser, hashPassword(adminPass), "Super Admin", "RolexPanel", 100, 2000000, 1250000, 18500, 0, 0);
     const adminId = Number(adminRes.lastInsertRowid);
 
-    const sm1 = Number(insUser.run("L247_SM01", tempPassHash, "Super Master", "Laser247", 80, 500000, 420500, 0, 0, 0).lastInsertRowid);
-    const m1 = Number(insUser.run("G365_M402", tempPassHash, "Master", "Gold365", 60, 300000, 285000, 2500, 0, 0).lastInsertRowid);
-    const ag1 = Number(insUser.run("11X_AG55", tempPassHash, "Agent", "11xplay", 40, 150000, 112400, 2765, 0, 0).lastInsertRowid);
-    const u1 = Number(insUser.run("L247_USR9", tempPassHash, "User", "Laser247", 0, 50000, 34800, 5000, 0, 0).lastInsertRowid);
+    const smPassHash = process.env.DEFAULT_SUPER_PASS ? hashPassword(process.env.DEFAULT_SUPER_PASS) : tempPassHash;
+    const mPassHash = process.env.DEFAULT_MASTER_PASS ? hashPassword(process.env.DEFAULT_MASTER_PASS) : tempPassHash;
+    const agPassHash = process.env.DEFAULT_AGENT_PASS ? hashPassword(process.env.DEFAULT_AGENT_PASS) : tempPassHash;
+    const usrPassHash = process.env.DEFAULT_USER_PASS ? hashPassword(process.env.DEFAULT_USER_PASS) : tempPassHash;
+
+    const sm1 = Number(insUser.run("L247_SM01", smPassHash, "Super Master", "Laser", 80, 500000, 420500, 0, 0, 0).lastInsertRowid);
+    const m1 = Number(insUser.run("G365_M402", mPassHash, "Master", "Gold365", 60, 300000, 285000, 2500, 0, 0).lastInsertRowid);
+    const ag1 = Number(insUser.run("11X_AG55", agPassHash, "Agent", "11xplay", 40, 150000, 112400, 2765, 0, 0).lastInsertRowid);
+    const u1 = Number(insUser.run("L247_USR9", usrPassHash, "User", "Laser", 0, 50000, 34800, 5000, 0, 0).lastInsertRowid);
     const u2 = Number(insUser.run("G365_USR4", tempPassHash, "User", "Gold365", 0, 75000, 51200, 0, 0, 1).lastInsertRowid);
     insUser.run("11X_USR2", tempPassHash, "User", "11xplay", 0, 40000, 12000, 0, 1, 1);
 

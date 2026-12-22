@@ -222,7 +222,7 @@
       <div class="ticker-bar" id="tickerBar">
         <span class="ticker-pill">LIVE</span>
         <div class="ticker-track">
-          <span>All 3 built-in panels online: <strong>Laser</strong> (/exchange) · <strong>Aurum365</strong> (/gold365) · <strong>ElevenX</strong> (/11xplay) &nbsp;|&nbsp; Centrally controlled by RolexPanel.</span>
+          <span>All 3 built-in panels online: <strong>Laser</strong> (/exchange) · <strong>Gold365</strong> (/gold365) · <strong>11xplay</strong> (/11xplay) &nbsp;|&nbsp; Centrally controlled by RolexPanel.</span>
         </div>
         <button class="ticker-close" id="tickerCloseBtn" type="button" aria-label="Dismiss notice">✕</button>
       </div>
@@ -259,7 +259,7 @@
               <div class="kpi-value mono" id="kpiUsers">6 Accounts</div>
               <div class="kpi-foot">Manage credits &amp; locks</div>
             </div>
-            <div class="kpi-card">
+            <div class="kpi-card" id="kpiPendingCard">
               <div class="kpi-head">
                 <span>Pending Requests</span>
                 <span class="kpi-pill pill-warn" id="kpiPendingPill">3</span>
@@ -268,6 +268,13 @@
               <div class="kpi-foot">Deposit &amp; withdraw queue</div>
             </div>
           </div>
+
+          <!-- Blinking Pending Alert Banner (Shown ONLY while requests > 0) -->
+          <button type="button" class="pending-alert-banner" id="pendingAlertBanner" hidden>
+            <span class="alert-blink-dot"></span>
+            <span id="pendingAlertText">Pending Deposit / Withdraw requests awaiting approval</span>
+            <span class="alert-cta">Verify Now →</span>
+          </button>
 
           <div class="section-row-head">
             <h2>Integrated Exchange Panels</h2>
@@ -720,12 +727,12 @@
                 </div>
                 <div class="endpoint-row">
                   <span class="qp-dot dot-amber"></span>
-                  <div><strong>Aurum365 (Gold365)</strong><div class="mono muted-xs">/gold365 · Built-In</div></div>
+                  <div><strong>Gold365</strong><div class="mono muted-xs">/gold365 · Built-In</div></div>
                   <a href="/gold365" class="btn btn-soft btn-sm">Open ↗</a>
                 </div>
                 <div class="endpoint-row">
                   <span class="qp-dot dot-rose"></span>
-                  <div><strong>ElevenX (11xplay)</strong><div class="mono muted-xs">/11xplay · Built-In</div></div>
+                  <div><strong>11xplay</strong><div class="mono muted-xs">/11xplay · Built-In</div></div>
                   <a href="/11xplay" class="btn btn-soft btn-sm">Open ↗</a>
                 </div>
               </div>
@@ -797,9 +804,10 @@
         <div class="field">
           <label>Assigned Panel</label>
           <select id="newUserPanel">
-            <option value="Laser247">Laser247 (Laser247.zip)</option>
-            <option value="Gold365">Gold365 (Gold365.camp)</option>
-            <option value="11xplay">11xplay (11xplay.cx)</option>
+            <option value="RolexPanel">Rolex Panel (All 3 Panels)</option>
+            <option value="Laser">Laser (/exchange)</option>
+            <option value="Gold365">Gold365 (/gold365)</option>
+            <option value="11xplay">11xplay (/11xplay)</option>
           </select>
         </div>
         <div class="field">

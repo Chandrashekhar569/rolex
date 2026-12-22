@@ -626,8 +626,8 @@ async function handleApi(req, res, urlObj) {
     if (!allowedRoles.includes(role)) {
       return sendError(res, 403, `${session.user.role} cannot create '${role}' accounts. Allowed: ${allowedRoles.join(", ")}.`);
     }
-    // Agent can ONLY create players on their own single assigned portal
-    if (session.user.role === "Agent") {
+    // Agent can ONLY create players on their own single assigned portal (unless assigned RolexPanel = all 3)
+    if (session.user.role === "Agent" && session.user.panel !== "RolexPanel") {
       if (body.panel && body.panel !== session.user.panel) {
         return sendError(res, 403, `Agents can only create users on their assigned portal (${session.user.panel}).`);
       }

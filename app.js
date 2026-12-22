@@ -187,6 +187,8 @@
   }
 
   document.querySelectorAll(".side-link").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
+  document.getElementById("pendingAlertBanner")?.addEventListener("click", () => switchView("requests"));
+  document.getElementById("kpiPendingCard")?.addEventListener("click", () => switchView("requests"));
   document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => switchView(b.dataset.jump)));
   document.getElementById("sidebarToggleBtn")?.addEventListener("click", () => sidebar.classList.add("open"));
   document.getElementById("sidebarCloseBtn")?.addEventListener("click", () => sidebar.classList.remove("open"));
@@ -223,9 +225,19 @@
     document.getElementById("kpiUsers").textContent = `${data.stats.totalUsers} Accounts`;
     document.getElementById("usersCountBadge").textContent = String(data.stats.totalUsers);
     document.getElementById("openBetsBadge").textContent = String(data.stats.openBets);
-    document.getElementById("pendingReqBadge").textContent = String(data.stats.pendingRequests);
-    document.getElementById("kpiPending").textContent = `${data.stats.pendingRequests} Open`;
-    document.getElementById("kpiPendingPill").textContent = String(data.stats.pendingRequests);
+    const pendingCount = Number(data.stats.pendingRequests || 0);
+    const reqBadge = document.getElementById("pendingReqBadge");
+    reqBadge.textContent = String(pendingCount);
+    reqBadge.classList.toggle("blinking", pendingCount > 0);
+    document.getElementById("kpiPending").textContent = `${pendingCount} Open`;
+    document.getElementById("kpiPendingPill").textContent = String(pendingCount);
+    document.getElementById("kpiPendingCard")?.classList.toggle("has-pending", pendingCount > 0);
+    const banner = document.getElementById("pendingAlertBanner");
+    if (banner) {
+      banner.toggleAttribute("hidden", pendingCount === 0);
+      document.getElementById("pendingAlertText").textContent =
+        `${pendingCount} Pending Deposit / Withdraw Request${pendingCount === 1 ? "" : "s"} awaiting verification`;
+    }
 
     document.getElementById("recentLedgerBody").innerHTML = data.recentLedger.map((l) => `
       <tr>
@@ -734,11 +746,12 @@
     };
     const allowed = roleOptionsMap[myRole] || ["User"];
     roleSel.innerHTML = allowed.map((r) => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
-    if (myRole === "Agent" && state.user?.panel) {
+    if (myRole === "Agent" && state.user?.panel && state.user.panel !== "RolexPanel") {
       panelSel.innerHTML = `<option value="${esc(state.user.panel)}">${esc(state.user.panel)} (Assigned Portal)</option>`;
       panelSel.disabled = true;
     } else {
       panelSel.innerHTML = `
+        <option value="RolexPanel">Rolex Panel (All 3 Panels)</option>
         <option value="Laser">Laser (/exchange)</option>
         <option value="Gold365">Gold365 (/gold365)</option>
         <option value="11xplay">11xplay (/11xplay)</option>
